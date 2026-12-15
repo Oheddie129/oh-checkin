@@ -6,6 +6,10 @@
 <title>OH Hostels - Bangkok Self Check-in</title>
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="OH Check-in">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
@@ -1543,6 +1547,14 @@ function createCameraModule(opts) {
       msgEl.textContent = t('cameraStarting');
     }
     if (fallbackBtn) fallbackBtn.style.display = 'none';
+
+    // iOS home-screen (standalone) mode before iOS 13.4 has no live camera: go straight to native camera button
+    if (window.navigator.standalone === true) {
+      if (msgEl) msgEl.style.display = 'none';
+      videoEl.style.display = 'none';
+      if (fallbackBtn) fallbackBtn.style.display = 'block';
+      return;
+    }
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       handleCameraFailure();
