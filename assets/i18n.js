@@ -3,7 +3,7 @@ window.I18N={
  "en": {
   "appTitle": "Self Check-in",
   "welcomeTitle": "Welcome to OH Hostels - Bangkok",
-  "welcomeSub": "Check in in about 3 minutes. Please have your passport ready.",
+  "welcomeSub": "Check in in about 3 minutes. Please have your passport or Thai ID card ready.",
   "chooseLanguage": "Choose your language",
   "start": "Start check-in",
   "next": "Next",
@@ -80,7 +80,7 @@ window.I18N={
  "th": {
   "appTitle": "เช็คอินด้วยตนเอง",
   "welcomeTitle": "ยินดีต้อนรับสู่ OH Hostels - Bangkok",
-  "welcomeSub": "เช็คอินได้ง่ายๆ ใน 3 นาที โปรดเตรียมหนังสือเดินทางให้พร้อม",
+  "welcomeSub": "เช็คอินได้ง่ายๆ ใน 3 นาที โปรดเตรียมหนังสือเดินทางหรือบัตรประชาชนให้พร้อม",
   "chooseLanguage": "เลือกภาษา",
   "start": "เริ่มเช็คอิน",
   "next": "ถัดไป",
@@ -157,7 +157,7 @@ window.I18N={
  "zh": {
   "appTitle": "自助入住",
   "welcomeTitle": "欢迎来到 OH Hostels - Bangkok",
-  "welcomeSub": "大约 3 分钟即可完成入住，请准备好您的护照。",
+  "welcomeSub": "大约 3 分钟即可完成入住，请准备好您的护照或泰国身份证。",
   "chooseLanguage": "选择语言",
   "start": "开始入住",
   "next": "下一步",
@@ -234,7 +234,7 @@ window.I18N={
  "ru": {
   "appTitle": "Самостоятельное заселение",
   "welcomeTitle": "Добро пожаловать в OH Hostels - Bangkok",
-  "welcomeSub": "Заселение займет около 3 минут. Пожалуйста, приготовьте паспорт.",
+  "welcomeSub": "Заселение займет около 3 минут. Пожалуйста, приготовьте паспорт или тайское удостоверение личности.",
   "chooseLanguage": "Выберите язык",
   "start": "Начать заселение",
   "next": "Далее",
