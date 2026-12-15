@@ -383,13 +383,13 @@ h1, h2, h3, h4, .brand-font {
 }
 
 /* Radio Tiles for Bunk Selection */
-.radio-tile-group {
+.radio-tile-group, .seg-group {
   display: -webkit-box;
   display: -webkit-flex;
   display: flex;
 }
 
-.radio-tile {
+.radio-tile, .seg-btn {
   -webkit-box-flex: 1;
   -webkit-flex: 1;
   flex: 1;
@@ -413,11 +413,11 @@ h1, h2, h3, h4, .brand-font {
   transition: all 0.2s ease;
 }
 
-.radio-tile:last-child {
+.radio-tile:last-child, .seg-btn:last-child {
   margin-right: 0;
 }
 
-.radio-tile.selected {
+.radio-tile.selected, .seg-btn.selected {
   border-color: var(--ink);
   background: var(--lime);
   color: var(--ink);
@@ -839,6 +839,14 @@ h1, h2, h3, h4, .brand-font {
           </div>
         </div>
 
+        <div class="form-group" id="group-idType">
+          <label data-i18n="idType">ID type</label>
+          <div class="seg-group">
+            <div class="seg-btn selected" id="idtype-passport" data-idtype="passport" data-i18n="idTypePassport">Passport</div>
+            <div class="seg-btn" id="idtype-thai" data-idtype="thai_id" data-i18n="idTypeThai">Thai ID card</div>
+          </div>
+        </div>
+
         <div class="form-grid-2col">
           <div class="form-group" id="group-nationality">
             <label data-i18n="nationality">Nationality</label>
@@ -849,7 +857,7 @@ h1, h2, h3, h4, .brand-font {
           </div>
 
           <div class="form-group" id="group-passportNo">
-            <label data-i18n="passportNo">Passport Number</label>
+            <label id="lbl-passportNo" data-i18n="passportNo">Passport Number</label>
             <input type="text" class="form-control" id="inp-passportNo" autocomplete="off" placeholder="A12345678" style="text-transform: uppercase;">
             <div class="error-text" id="err-passportNo" data-i18n="errRequired">Required field</div>
           </div>
@@ -920,8 +928,8 @@ h1, h2, h3, h4, .brand-font {
     <!-- Screen 2: Passport Photo -->
     <section class="screen" id="screen-2">
       <div class="card">
-        <h2 class="title-large" data-i18n="stepPassport">Passport Photo</h2>
-        <p class="subtitle" data-i18n="passportInstr">Please align passport information page inside frame</p>
+        <h2 class="title-large" id="title-passport" data-i18n="stepPassport">Passport Photo</h2>
+        <p class="subtitle" id="instr-passport" data-i18n="passportInstr">Please align passport information page inside frame</p>
 
         <div class="camera-box" id="passport-cam-box">
           <video id="passport-video" autoplay playsinline muted webkit-playsinline></video>
@@ -1162,6 +1170,7 @@ var state = {
   phoneCodeTouched: false,
   nights: 1,
   bunkPreference: "Any",
+  idType: "passport",
   passportBase64: "",
   stampBase64: "",
   selfieBase64: "",
@@ -1239,6 +1248,83 @@ function renderRulesContent() {
 // -------------------------------------------------------------
 // NAVIGATION & SCREEN MANAGEMENT
 // -------------------------------------------------------------
+// ID type helpers: "passport" (default) or "thai_id"
+function isThaiNationality(v) {
+  return /^\s*thai(land)?\s*$/i.test(String(v || '')) || String(v || '').indexOf('\u0E44\u0E17\u0E22') !== -1;
+}
+
+function isThaiGuest() {
+  var nat = document.getElementById('inp-nationality');
+  return state.idType === 'thai_id' || isThaiNationality(nat ? nat.value : '');
+}
+
+// Entry stamp step is skipped for Thai guests (Thai ID card or Thai nationality)
+function needsStamp() {
+  return !isThaiGuest();
+}
+
+function visibleSteps() {
+  return needsStamp() ? [1, 2, 3, 4, 5, 6] : [1, 2, 4, 5, 6];
+}
+
+// Thai national ID: 13 digits, mod-11 check digit
+function isValidThaiId(v) {
+  var s = String(v || '').replace(/[^0-9]/g, '');
+  if (s.length !== 13) return false;
+  var sum = 0;
+  for (var i = 0; i < 12; i++) sum += parseInt(s.charAt(i), 10) * (13 - i);
+  return ((11 - (sum % 11)) % 10) === parseInt(s.charAt(12), 10);
+}
+
+function applyIdType() {
+  var isThai = state.idType === 'thai_id';
+  var tiles = document.querySelectorAll('.seg-btn');
+  for (var i = 0; i < tiles.length; i++) {
+    if (tiles[i].getAttribute('data-idtype') === state.idType) tiles[i].classList.add('selected');
+    else tiles[i].classList.remove('selected');
+  }
+  var inp = document.getElementById('inp-passportNo');
+  document.getElementById('lbl-passportNo').setAttribute('data-i18n', isThai ? 'thaiIdNo' : 'passportNo');
+  document.getElementById('err-passportNo').setAttribute('data-i18n', isThai ? 'errThaiId' : 'errRequired');
+  document.getElementById('title-passport').setAttribute('data-i18n', isThai ? 'stepThaiId' : 'stepPassport');
+  document.getElementById('instr-passport').setAttribute('data-i18n', isThai ? 'thaiIdInstr' : 'passportInstr');
+  document.getElementById('err-passportPhoto').setAttribute('data-i18n', isThai ? 'photoRequiredThai' : 'photoRequired');
+  inp.setAttribute('placeholder', isThai ? '1-2345-67890-12-3' : 'A12345678');
+  if (isThai) {
+    inp.setAttribute('inputmode', 'numeric');
+    inp.setAttribute('pattern', '[0-9]*');
+    inp.setAttribute('maxlength', '21');
+    inp.style.textTransform = 'none';
+  } else {
+    inp.removeAttribute('inputmode');
+    inp.removeAttribute('pattern');
+    inp.removeAttribute('maxlength');
+    inp.style.textTransform = 'uppercase';
+  }
+  translateUI();
+  if (state.currentScreen === 1) updateProgressBar(1);
+}
+
+function setIdType(type) {
+  if (type !== 'thai_id') type = 'passport';
+  var changed = state.idType !== type;
+  state.idType = type;
+  if (changed) {
+    var inp = document.getElementById('inp-passportNo');
+    inp.value = '';
+    inp.classList.remove('error');
+    document.getElementById('err-passportNo').style.display = 'none';
+    if (type === 'thai_id') {
+      var nat = document.getElementById('inp-nationality');
+      if (!nat.value) {
+        nat.value = 'Thailand';
+        if (nat.value === 'Thailand') nat.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+  applyIdType();
+}
+
 function showScreen(screenIndex) {
   state.currentScreen = screenIndex;
   
@@ -1312,22 +1398,31 @@ function showScreen(screenIndex) {
 }
 
 function updateProgressBar(step) {
+  var steps = visibleSteps();
+  var pos = steps.indexOf(step);
+  if (pos < 0) pos = 0;
   var fill = document.getElementById('progress-fill');
   if (fill) {
-    fill.style.width = ((step - 1) / 5 * 100) + '%';
+    fill.style.width = (pos / (steps.length - 1) * 100) + '%';
   }
   for (var i = 1; i <= 6; i++) {
     var dot = document.getElementById('dot-' + i);
     if (!dot) continue;
+    var dotPos = steps.indexOf(i);
+    if (dotPos < 0) {
+      dot.style.display = 'none';
+      continue;
+    }
+    dot.style.display = '';
     if (i < step) {
       dot.className = 'step-dot completed';
       dot.textContent = '✓';
     } else if (i === step) {
       dot.className = 'step-dot active';
-      dot.textContent = i;
+      dot.textContent = dotPos + 1;
     } else {
       dot.className = 'step-dot';
-      dot.textContent = i;
+      dot.textContent = dotPos + 1;
     }
   }
 }
@@ -1926,7 +2021,11 @@ function validateStep1() {
 
   // Passport
   var passVal = document.getElementById('inp-passportNo').value.trim();
-  markError('passportNo', passVal.length < 3);
+  if (state.idType === 'thai_id') {
+    markError('passportNo', !isValidThaiId(passVal));
+  } else {
+    markError('passportNo', passVal.length < 3);
+  }
 
   // Phone
   var phoneVal = document.getElementById('inp-phone').value.trim();
@@ -1990,7 +2089,8 @@ function submitCheckinData() {
       fullName: document.getElementById('inp-fullName').value.trim(),
       dob: document.getElementById('inp-dob').value,
       nationality: document.getElementById('inp-nationality').value,
-      passportNumber: document.getElementById('inp-passportNo').value.trim().toUpperCase(),
+      idType: state.idType,
+      passportNumber: state.idType === 'thai_id' ? document.getElementById('inp-passportNo').value.replace(/[^0-9]/g, '') : document.getElementById('inp-passportNo').value.trim().toUpperCase(),
       phoneCountryCode: document.getElementById('inp-phoneCode').value,
       phone: document.getElementById('inp-phone').value.trim(),
       email: document.getElementById('inp-email').value.trim(),
@@ -2007,7 +2107,7 @@ function submitCheckinData() {
     },
     files: {
       passportJpegBase64: state.passportBase64 ? state.passportBase64.split(',')[1] : "",
-      stampJpegBase64: state.stampBase64 ? state.stampBase64.split(',')[1] : "",
+      stampJpegBase64: (needsStamp() && state.stampBase64) ? state.stampBase64.split(',')[1] : "",
       signaturePngBase64: state.signatureBase64 ? state.signatureBase64.split(',')[1] : "",
       selfieJpegBase64: state.selfieBase64 ? state.selfieBase64.split(',')[1] : ""
     }
@@ -2114,6 +2214,8 @@ function fullResetToWelcome() {
   state.submissionId = null;
   state.phoneCodeTouched = false;
   state.nights = 1;
+  state.idType = "passport";
+  applyIdType();
   state.passportBase64 = "";
   state.stampBase64 = "";
   state.selfieBase64 = "";
@@ -2251,8 +2353,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Auto-uppercase passport input
   document.getElementById('inp-passportNo').addEventListener('input', function(e) {
-    e.target.value = e.target.value.toUpperCase();
+    if (state.idType === 'thai_id') {
+      // spaces and dashes are allowed while typing/pasting but stripped
+      e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 13);
+    } else {
+      e.target.value = e.target.value.toUpperCase();
+    }
   });
+
+  // ID type segmented buttons
+  var idTypeBtns = document.querySelectorAll('.seg-btn');
+  for (var ib = 0; ib < idTypeBtns.length; ib++) {
+    idTypeBtns[ib].addEventListener('click', function(e) {
+      setIdType(e.currentTarget.getAttribute('data-idtype'));
+    });
+  }
 
   // Nationality to Dial Code matching
   document.getElementById('inp-phoneCode').addEventListener('change', function() {
@@ -2260,6 +2375,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   document.getElementById('inp-nationality').addEventListener('change', function(e) {
+    if (state.currentScreen === 1) updateProgressBar(1);
     if (state.phoneCodeTouched) return;
     var selectedCountry = e.target.value;
     for (var c = 0; c < COUNTRIES.length; c++) {
@@ -2280,7 +2396,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     document.getElementById('err-passportPhoto').style.display = 'none';
-    showScreen(3);
+    showScreen(needsStamp() ? 3 : 4);
   });
 
   document.getElementById('btn-passport-snap').addEventListener('click', function() {
@@ -2299,7 +2415,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   document.getElementById('btn-passport-use').addEventListener('click', function() {
-    showScreen(3);
+    showScreen(needsStamp() ? 3 : 4);
   });
 
   document.getElementById('btn-passport-fallback').addEventListener('click', function() {
@@ -2319,6 +2435,10 @@ document.addEventListener('DOMContentLoaded', function() {
     showScreen(2);
   });
   document.getElementById('btn-step3-next').addEventListener('click', function() {
+    if (!needsStamp()) {
+      showScreen(4);
+      return;
+    }
     if (!state.stampBase64) {
       document.getElementById('err-stampPhoto').style.display = 'block';
       return;
@@ -2360,7 +2480,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Screen 4: Selfie Actions
   document.getElementById('btn-step4-back').addEventListener('click', function() {
-    showScreen(3);
+    showScreen(needsStamp() ? 3 : 2);
   });
   document.getElementById('btn-step4-next').addEventListener('click', function() {
     if (!state.selfieBase64) {
