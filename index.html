@@ -22,7 +22,6 @@ var CONFIG = {
   THANKS_RESET_MS: 20000,
   PASSPORT_MAX_SIDE: 1600,
   PASSPORT_TARGET_KB: 300,
-  SELFIE_ENABLED: true,
   SELFIE_MAX_SIDE: 800,
   SELFIE_TARGET_KB: 100
 };
@@ -781,7 +780,7 @@ h1, h2, h3, h4, .brand-font {
   </header>
   <div class="ticker-strip"></div>
 
-  <!-- Progress Bar (Steps 1 to 5) -->
+  <!-- Progress Bar (Steps 1 to 6) -->
   <div class="progress-bar-container" id="progress-container">
     <div class="progress-steps">
       <div class="progress-track"></div>
@@ -791,6 +790,7 @@ h1, h2, h3, h4, .brand-font {
       <div class="step-dot" id="dot-3">3</div>
       <div class="step-dot" id="dot-4">4</div>
       <div class="step-dot" id="dot-5">5</div>
+      <div class="step-dot" id="dot-6">6</div>
     </div>
   </div>
 
@@ -948,8 +948,39 @@ h1, h2, h3, h4, .brand-font {
       </div>
     </section>
 
-    <!-- Screen 3: Selfie Photo (Optional) -->
+    <!-- Screen 3: Entry Stamp Photo -->
     <section class="screen" id="screen-3">
+      <div class="card">
+        <h2 class="title-large" data-i18n="stepStamp">Entry Stamp</h2>
+        <p class="subtitle" data-i18n="stampInstr">Photo of your Thailand entry stamp in your passport</p>
+
+        <div class="camera-box" id="stamp-cam-box">
+          <video id="stamp-video" autoplay playsinline muted webkit-playsinline></video>
+          <img id="stamp-preview-img" style="display:none;" alt="Entry Stamp Capture">
+          <div class="camera-overlay-msg" id="stamp-cam-msg" style="display:none;" data-i18n="cameraStarting">Starting camera...</div>
+        </div>
+
+        <input type="file" id="stamp-file-input" accept="image/*" capture="user" style="display:none;">
+        <div class="error-text" id="err-stampPhoto" style="text-align: center; margin-bottom: 12px;" data-i18n="stampRequired">Photo required</div>
+
+        <div id="stamp-controls-live">
+          <button class="btn btn-primary btn-block" id="btn-stamp-snap" data-i18n="takePhoto">Take Photo</button>
+          <button class="btn btn-secondary btn-block" id="btn-stamp-fallback" style="display:none; margin-top: 12px;" data-i18n="chooseFile">Upload / Capture File</button>
+        </div>
+        <div id="stamp-controls-captured" style="display:none;" class="btn-row">
+          <button class="btn btn-secondary" id="btn-stamp-retake" data-i18n="retake">Retake</button>
+          <button class="btn btn-primary" id="btn-stamp-use" data-i18n="usePhoto">Use Photo</button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="btn-step3-back" data-i18n="back">Back</button>
+        <button class="btn btn-primary" id="btn-step3-next" data-i18n="next">Next</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: Selfie Photo -->
+    <section class="screen" id="screen-4">
       <div class="card">
         <h2 class="title-large" data-i18n="stepSelfie">Guest Selfie</h2>
         <p class="subtitle" data-i18n="selfieInstr">Please look directly at camera</p>
@@ -961,6 +992,7 @@ h1, h2, h3, h4, .brand-font {
         </div>
 
         <input type="file" id="selfie-file-input" accept="image/*" capture="user" style="display:none;">
+        <div class="error-text" id="err-selfiePhoto" style="text-align: center; margin-bottom: 12px;" data-i18n="selfieRequired">Photo required</div>
 
         <div id="selfie-controls-live">
           <button class="btn btn-primary btn-block" id="btn-selfie-snap" data-i18n="takeSelfie">Take Selfie</button>
@@ -973,14 +1005,13 @@ h1, h2, h3, h4, .brand-font {
       </div>
 
       <div class="btn-row">
-        <button class="btn btn-secondary" id="btn-step3-back" data-i18n="back">Back</button>
-        <button class="btn btn-secondary" id="btn-step3-skip" style="margin-right: 12px;" data-i18n="skip">Skip</button>
-        <button class="btn btn-primary" id="btn-step3-next" data-i18n="next">Next</button>
+        <button class="btn btn-secondary" id="btn-step4-back" data-i18n="back">Back</button>
+        <button class="btn btn-primary" id="btn-step4-next" data-i18n="next">Next</button>
       </div>
     </section>
 
-    <!-- Screen 4: House Rules -->
-    <section class="screen" id="screen-4">
+    <!-- Screen 5: House Rules -->
+    <section class="screen" id="screen-5">
       <div class="card">
         <h2 class="title-large" data-i18n="rulesTitle">House Rules</h2>
         <p class="subtitle" data-i18n="rulesInstr">Please scroll down and accept house rules</p>
@@ -996,13 +1027,13 @@ h1, h2, h3, h4, .brand-font {
       </div>
 
       <div class="btn-row">
-        <button class="btn btn-secondary" id="btn-step4-back" data-i18n="back">Back</button>
-        <button class="btn btn-primary" id="btn-step4-next" data-i18n="next" disabled>Next</button>
+        <button class="btn btn-secondary" id="btn-step5-back" data-i18n="back">Back</button>
+        <button class="btn btn-primary" id="btn-step5-next" data-i18n="next" disabled>Next</button>
       </div>
     </section>
 
-    <!-- Screen 5: Signature -->
-    <section class="screen" id="screen-5">
+    <!-- Screen 6: Signature -->
+    <section class="screen" id="screen-6">
       <div class="card">
         <h2 class="title-large" data-i18n="stepSign">Signature</h2>
         <p class="subtitle" data-i18n="signInstr">Please sign inside box below</p>
@@ -1019,13 +1050,13 @@ h1, h2, h3, h4, .brand-font {
       </div>
 
       <div class="btn-row">
-        <button class="btn btn-secondary" id="btn-step5-back" data-i18n="back">Back</button>
-        <button class="btn btn-primary" id="btn-step5-submit" data-i18n="submit">Submit Check-in</button>
+        <button class="btn btn-secondary" id="btn-step6-back" data-i18n="back">Back</button>
+        <button class="btn btn-primary" id="btn-step6-submit" data-i18n="submit">Submit Check-in</button>
       </div>
     </section>
 
-    <!-- Screen 6: Submitting / Error -->
-    <section class="screen" id="screen-6">
+    <!-- Screen 7: Submitting / Error -->
+    <section class="screen" id="screen-7">
       <div class="card status-card">
         <div id="submitting-spinner-box">
           <div class="spinner"></div>
@@ -1043,8 +1074,8 @@ h1, h2, h3, h4, .brand-font {
       </div>
     </section>
 
-    <!-- Screen 7: Thank You -->
-    <section class="screen" id="screen-7">
+    <!-- Screen 8: Thank You -->
+    <section class="screen" id="screen-8">
       <div class="card status-card">
         <div class="success-badge">✓</div>
         <h2 class="title-large" data-i18n="thanksTitle">Check-in Complete!</h2>
@@ -1132,10 +1163,12 @@ var state = {
   nights: 1,
   bunkPreference: "Any",
   passportBase64: "",
+  stampBase64: "",
   selfieBase64: "",
   signatureBase64: "",
   rulesAgreed: false,
   passportCamera: null,
+  stampCamera: null,
   selfieCamera: null,
   signatureHasInk: false,
   idleTimer: null,
@@ -1220,13 +1253,13 @@ function showScreen(screenIndex) {
   // Cancel / Start over link in header
   var cancelBtn = document.getElementById('btn-cancel-startover');
   if (cancelBtn) {
-    cancelBtn.style.display = (screenIndex > 0 && screenIndex < 6) ? 'block' : 'none';
+    cancelBtn.style.display = (screenIndex > 0 && screenIndex < 7) ? 'block' : 'none';
   }
 
   // Progress Bar
   var progContainer = document.getElementById('progress-container');
   if (progContainer) {
-    if (screenIndex >= 1 && screenIndex <= 5) {
+    if (screenIndex >= 1 && screenIndex <= 6) {
       progContainer.style.display = 'block';
       updateProgressBar(screenIndex);
     } else {
@@ -1242,32 +1275,34 @@ function showScreen(screenIndex) {
   }
 
   if (screenIndex === 3) {
-    if (!CONFIG.SELFIE_ENABLED) {
-      showScreen(4);
-      return;
-    }
+    initStampCamera();
+  } else {
+    stopStampCamera();
+  }
+
+  if (screenIndex === 4) {
     initSelfieCamera();
   } else {
     stopSelfieCamera();
   }
 
   // Rules setup
-  if (screenIndex === 4) {
+  if (screenIndex === 5) {
     checkRulesScroll();
   }
 
   // Signature canvas setup
-  if (screenIndex === 5) {
+  if (screenIndex === 6) {
     setTimeout(initSignatureCanvas, 100);
   }
 
   // Submitting
-  if (screenIndex === 6) {
+  if (screenIndex === 7) {
     submitCheckinData();
   }
 
   // Thanks Screen Countdown
-  if (screenIndex === 7) {
+  if (screenIndex === 8) {
     startThanksCountdown();
   }
 
@@ -1279,9 +1314,9 @@ function showScreen(screenIndex) {
 function updateProgressBar(step) {
   var fill = document.getElementById('progress-fill');
   if (fill) {
-    fill.style.width = ((step - 1) / 4 * 100) + '%';
+    fill.style.width = ((step - 1) / 5 * 100) + '%';
   }
-  for (var i = 1; i <= 5; i++) {
+  for (var i = 1; i <= 6; i++) {
     var dot = document.getElementById('dot-' + i);
     if (!dot) continue;
     if (i < step) {
@@ -1513,6 +1548,43 @@ function stopPassportCamera() {
   }
 }
 
+// Stamp Camera Specific Setup
+function initStampCamera() {
+  stopStampCamera();
+  
+  var liveBox = document.getElementById('stamp-controls-live');
+  var capturedBox = document.getElementById('stamp-controls-captured');
+  var previewImg = document.getElementById('stamp-preview-img');
+  var videoEl = document.getElementById('stamp-video');
+
+  liveBox.style.display = 'block';
+  capturedBox.style.display = 'none';
+  previewImg.style.display = 'none';
+  videoEl.style.display = 'block';
+
+  if (!state.stampBase64) {
+    state.stampCamera = createCameraModule({
+      videoEl: videoEl,
+      msgEl: document.getElementById('stamp-cam-msg'),
+      fallbackBtn: document.getElementById('btn-stamp-fallback')
+    });
+    state.stampCamera.start();
+  } else {
+    previewImg.src = state.stampBase64;
+    previewImg.style.display = 'block';
+    videoEl.style.display = 'none';
+    liveBox.style.display = 'none';
+    capturedBox.style.display = 'flex';
+  }
+}
+
+function stopStampCamera() {
+  if (state.stampCamera) {
+    state.stampCamera.stop();
+    state.stampCamera = null;
+  }
+}
+
 // Selfie Camera Specific Setup
 function initSelfieCamera() {
   stopSelfieCamera();
@@ -1582,7 +1654,7 @@ function checkRulesScroll() {
   var chk = document.getElementById('chk-agree');
   var tile = document.getElementById('tile-agree-checkbox');
   var hint = document.getElementById('scroll-hint-msg');
-  var nextBtn = document.getElementById('btn-step4-next');
+  var nextBtn = document.getElementById('btn-step5-next');
 
   if (!pane || !chk) return;
 
@@ -1935,6 +2007,7 @@ function submitCheckinData() {
     },
     files: {
       passportJpegBase64: state.passportBase64 ? state.passportBase64.split(',')[1] : "",
+      stampJpegBase64: state.stampBase64 ? state.stampBase64.split(',')[1] : "",
       signaturePngBase64: state.signatureBase64 ? state.signatureBase64.split(',')[1] : "",
       selfieJpegBase64: state.selfieBase64 ? state.selfieBase64.split(',')[1] : ""
     }
@@ -1955,7 +2028,7 @@ function submitCheckinData() {
     return res.json();
   }).then(function(data) {
     if (data && data.ok) {
-      showScreen(7);
+      showScreen(8);
     } else {
       var msg = (data && data.error) ? data.error : "Submission rejected by server.";
       showSubmissionError(msg);
@@ -1999,7 +2072,13 @@ function startThanksCountdown() {
 
 function fullResetToWelcome() {
   stopPassportCamera();
+  stopStampCamera();
   stopSelfieCamera();
+  var photoErrs = ['err-passportPhoto', 'err-stampPhoto', 'err-selfiePhoto'];
+  for (var pe = 0; pe < photoErrs.length; pe++) {
+    var peEl = document.getElementById(photoErrs[pe]);
+    if (peEl) peEl.style.display = 'none';
+  }
 
   if (state.thanksCountdownTimer) {
     clearInterval(state.thanksCountdownTimer);
@@ -2036,6 +2115,7 @@ function fullResetToWelcome() {
   state.phoneCodeTouched = false;
   state.nights = 1;
   state.passportBase64 = "";
+  state.stampBase64 = "";
   state.selfieBase64 = "";
   state.signatureBase64 = "";
   state.rulesAgreed = false;
@@ -2065,7 +2145,7 @@ function resetIdleTimer() {
   if (state.idleTimer) clearTimeout(state.idleTimer);
   
   // Do not reset while on welcome (0) or during submission loading (6)
-  if (state.currentScreen === 0 || state.currentScreen === 6) return;
+  if (state.currentScreen === 0 || state.currentScreen === 7) return;
 
   state.idleTimer = setTimeout(function() {
     showInactivityToast();
@@ -2200,13 +2280,14 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     document.getElementById('err-passportPhoto').style.display = 'none';
-    showScreen(CONFIG.SELFIE_ENABLED ? 3 : 4);
+    showScreen(3);
   });
 
   document.getElementById('btn-passport-snap').addEventListener('click', function() {
     if (state.passportCamera) {
       state.passportCamera.snap(CONFIG.PASSPORT_MAX_SIDE, CONFIG.PASSPORT_TARGET_KB).then(function(base64) {
         state.passportBase64 = base64;
+        document.getElementById('err-passportPhoto').style.display = 'none';
         initPassportCamera();
       });
     }
@@ -2218,7 +2299,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   document.getElementById('btn-passport-use').addEventListener('click', function() {
-    showScreen(CONFIG.SELFIE_ENABLED ? 3 : 4);
+    showScreen(3);
   });
 
   document.getElementById('btn-passport-fallback').addEventListener('click', function() {
@@ -2228,26 +2309,73 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('passport-file-input').addEventListener('change', function(e) {
     handleFileInput(e.target, CONFIG.PASSPORT_MAX_SIDE, CONFIG.PASSPORT_TARGET_KB, function(base64) {
       state.passportBase64 = base64;
+      document.getElementById('err-passportPhoto').style.display = 'none';
       initPassportCamera();
     });
   });
 
-  // Screen 3: Selfie Actions
+  // Screen 3: Entry Stamp Photo Actions
   document.getElementById('btn-step3-back').addEventListener('click', function() {
     showScreen(2);
   });
-  document.getElementById('btn-step3-skip').addEventListener('click', function() {
-    state.selfieBase64 = "";
+  document.getElementById('btn-step3-next').addEventListener('click', function() {
+    if (!state.stampBase64) {
+      document.getElementById('err-stampPhoto').style.display = 'block';
+      return;
+    }
+    document.getElementById('err-stampPhoto').style.display = 'none';
     showScreen(4);
   });
-  document.getElementById('btn-step3-next').addEventListener('click', function() {
+
+  document.getElementById('btn-stamp-snap').addEventListener('click', function() {
+    if (state.stampCamera) {
+      state.stampCamera.snap(CONFIG.PASSPORT_MAX_SIDE, CONFIG.PASSPORT_TARGET_KB).then(function(base64) {
+        state.stampBase64 = base64;
+        document.getElementById('err-stampPhoto').style.display = 'none';
+        initStampCamera();
+      });
+    }
+  });
+
+  document.getElementById('btn-stamp-retake').addEventListener('click', function() {
+    state.stampBase64 = "";
+    initStampCamera();
+  });
+
+  document.getElementById('btn-stamp-use').addEventListener('click', function() {
     showScreen(4);
+  });
+
+  document.getElementById('btn-stamp-fallback').addEventListener('click', function() {
+    document.getElementById('stamp-file-input').click();
+  });
+
+  document.getElementById('stamp-file-input').addEventListener('change', function(e) {
+    handleFileInput(e.target, CONFIG.PASSPORT_MAX_SIDE, CONFIG.PASSPORT_TARGET_KB, function(base64) {
+      state.stampBase64 = base64;
+      document.getElementById('err-stampPhoto').style.display = 'none';
+      initStampCamera();
+    });
+  });
+
+  // Screen 4: Selfie Actions
+  document.getElementById('btn-step4-back').addEventListener('click', function() {
+    showScreen(3);
+  });
+  document.getElementById('btn-step4-next').addEventListener('click', function() {
+    if (!state.selfieBase64) {
+      document.getElementById('err-selfiePhoto').style.display = 'block';
+      return;
+    }
+    document.getElementById('err-selfiePhoto').style.display = 'none';
+    showScreen(5);
   });
 
   document.getElementById('btn-selfie-snap').addEventListener('click', function() {
     if (state.selfieCamera) {
       state.selfieCamera.snap(CONFIG.SELFIE_MAX_SIDE, CONFIG.SELFIE_TARGET_KB).then(function(base64) {
         state.selfieBase64 = base64;
+        document.getElementById('err-selfiePhoto').style.display = 'none';
         initSelfieCamera();
       });
     }
@@ -2259,7 +2387,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   document.getElementById('btn-selfie-use').addEventListener('click', function() {
-    showScreen(4);
+    showScreen(5);
   });
 
   document.getElementById('btn-selfie-fallback').addEventListener('click', function() {
@@ -2269,53 +2397,54 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('selfie-file-input').addEventListener('change', function(e) {
     handleFileInput(e.target, CONFIG.SELFIE_MAX_SIDE, CONFIG.SELFIE_TARGET_KB, function(base64) {
       state.selfieBase64 = base64;
+      document.getElementById('err-selfiePhoto').style.display = 'none';
       initSelfieCamera();
     });
   });
 
-  // Screen 4: Rules Checkbox
-  document.getElementById('btn-step4-back').addEventListener('click', function() {
-    showScreen(CONFIG.SELFIE_ENABLED ? 3 : 2);
+  // Screen 5: Rules Checkbox
+  document.getElementById('btn-step5-back').addEventListener('click', function() {
+    showScreen(5);
   });
 
   document.getElementById('chk-agree').addEventListener('change', function(e) {
     var isChecked = e.target.checked;
     state.rulesAgreed = isChecked;
-    document.getElementById('btn-step4-next').disabled = !isChecked;
+    document.getElementById('btn-step5-next').disabled = !isChecked;
     if (isChecked) {
       document.getElementById('err-agree').style.display = 'none';
     }
   });
 
-  document.getElementById('btn-step4-next').addEventListener('click', function() {
+  document.getElementById('btn-step5-next').addEventListener('click', function() {
     if (!state.rulesAgreed) {
       document.getElementById('err-agree').style.display = 'block';
       return;
     }
-    showScreen(5);
+    showScreen(6);
   });
 
-  // Screen 5: Signature Actions
-  document.getElementById('btn-step5-back').addEventListener('click', function() {
-    showScreen(4);
+  // Screen 6: Signature Actions
+  document.getElementById('btn-step6-back').addEventListener('click', function() {
+    showScreen(5);
   });
 
   document.getElementById('btn-clear-signature').addEventListener('click', function() {
     clearSignature();
   });
 
-  document.getElementById('btn-step5-submit').addEventListener('click', function() {
+  document.getElementById('btn-step6-submit').addEventListener('click', function() {
     if (!state.signatureHasInk || !state.signatureBase64) {
       document.getElementById('err-signature').style.display = 'block';
       return;
     }
     document.getElementById('err-signature').style.display = 'none';
-    showScreen(6);
+    showScreen(7);
   });
 
-  // Screen 6: Submission Error Actions
+  // Screen 7: Submission Error Actions
   document.getElementById('btn-submit-error-back').addEventListener('click', function() {
-    showScreen(5);
+    showScreen(6);
   });
 
   document.getElementById('btn-submit-retry').addEventListener('click', function() {
