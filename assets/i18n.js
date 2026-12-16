@@ -75,7 +75,12 @@ window.I18N={
   "thanksSub": "Please see reception to collect your key card. Enjoy your stay!",
   "thanksReset": "This screen will reset automatically.",
   "inactivity": "Session timed out. Starting over.",
-  "rulesTitle": "House Rules & Guest Agreement"
+  "rulesTitle": "House Rules & Guest Agreement",
+  "connectTitle": "Stay connected",
+  "connectSub": "Scan a QR code with your phone to follow us on Instagram and join our WhatsApp group for activity updates and Q&A.",
+  "connectInstagram": "Follow us for news and activities",
+  "connectWhatsapp": "Join for activities, meetups and Q&A",
+  "connectDone": "Done"
  },
  "th": {
   "appTitle": "เช็คอินด้วยตนเอง",
@@ -152,7 +157,12 @@ window.I18N={
   "thanksSub": "โปรดติดต่อแผนกต้อนรับเพื่อรับคีย์การ์ด ขอให้มีความสุขกับการพักผ่อน!",
   "thanksReset": "หน้าจอนี้จะรีเซ็ตโดยอัตโนมัติ",
   "inactivity": "หมดเวลาการใช้งาน กำลังเริ่มใหม่",
-  "rulesTitle": "กฎของโฮสเทลและข้อตกลงผู้เข้าพัก"
+  "rulesTitle": "กฎของโฮสเทลและข้อตกลงผู้เข้าพัก",
+  "connectTitle": "เชื่อมต่อกับเรา",
+  "connectSub": "สแกน QR code ด้วยมือถือเพื่อติดตามเราบน Instagram และเข้าร่วมกลุ่ม WhatsApp สำหรับอัปเดตกิจกรรมและสอบถามข้อมูล",
+  "connectInstagram": "ติดตามข่าวสารและกิจกรรมของเรา",
+  "connectWhatsapp": "เข้ากลุ่มเพื่อร่วมกิจกรรม พบปะเพื่อนใหม่ และสอบถามข้อมูล",
+  "connectDone": "เสร็จสิ้น"
  },
  "zh": {
   "appTitle": "自助入住",
@@ -229,7 +239,12 @@ window.I18N={
   "thanksSub": "请前往前台领取房卡。祝您入住愉快！",
   "thanksReset": "此页面将自动重置。",
   "inactivity": "操作超时，正在重新开始。",
-  "rulesTitle": "青旅规章与入住协议"
+  "rulesTitle": "青旅规章与入住协议",
+  "connectTitle": "保持联系",
+  "connectSub": "用手机扫描二维码，关注我们的 Instagram 并加入 WhatsApp 群组，获取最新活动资讯与答疑。",
+  "connectInstagram": "关注我们，获取最新资讯与活动",
+  "connectWhatsapp": "加入群组，参与活动、聚会与提问咨询",
+  "connectDone": "完成"
  },
  "ru": {
   "appTitle": "Самостоятельное заселение",
@@ -306,7 +321,12 @@ window.I18N={
   "thanksSub": "Пожалуйста, подойдите к ресепшн за ключ-картой. Приятного отдыха!",
   "thanksReset": "Этот экран перезагрузится автоматически.",
   "inactivity": "Время сеанса истекло. Возврат к началу.",
-  "rulesTitle": "Правила проживания и соглашение гостя"
+  "rulesTitle": "Правила проживания и соглашение гостя",
+  "connectTitle": "Оставайтесь на связи",
+  "connectSub": "Отсканируйте QR-код телефоном, чтобы подписаться на наш Instagram и вступить в группу WhatsApp для новостей и общения.",
+  "connectInstagram": "Подпишитесь на новости и анонсы событий",
+  "connectWhatsapp": "Вступайте в группу для встреч, мероприятий и общения",
+  "connectDone": "Готово"
  }
 ,
  "fr": {
@@ -384,7 +404,12 @@ window.I18N={
   "thanksSub": "Veuillez vous présenter à la réception pour récupérer votre carte d'accès. Bon séjour !",
   "thanksReset": "Cet écran se réinitialisera automatiquement.",
   "inactivity": "Session expirée pour inactivité. Réinitialisation en cours.",
-  "rulesTitle": "Règlement intérieur et accord du voyageur"
+  "rulesTitle": "Règlement intérieur et accord du voyageur",
+  "connectTitle": "Restons connectés",
+  "connectSub": "Scannez le code QR pour nous suivre sur Instagram et rejoindre notre groupe WhatsApp pour les actus et questions.",
+  "connectInstagram": "Suivez-nous pour les actus et activités",
+  "connectWhatsapp": "Rejoignez le groupe pour les activités, rencontres et questions",
+  "connectDone": "Terminé"
  },
  "es": {
   "appTitle": "Auto check-in",
@@ -461,7 +486,12 @@ window.I18N={
   "thanksSub": "Por favor, diríjase a recepción para recoger su tarjeta llave. ¡Disfrute de su estancia!",
   "thanksReset": "Esta pantalla se reiniciará automáticamente.",
   "inactivity": "Sesión caducada por inactividad. Reiniciando.",
-  "rulesTitle": "Normas de la casa y acuerdo de estancia"
+  "rulesTitle": "Normas de la casa y acuerdo de estancia",
+  "connectTitle": "Mantente conectado",
+  "connectSub": "Escanea el código QR con tu móvil para seguirnos en Instagram y unirte a nuestro grupo de WhatsApp para actividades y dudas.",
+  "connectInstagram": "Síguenos para ver noticias y actividades",
+  "connectWhatsapp": "Únete al grupo para actividades, encuentros y dudas",
+  "connectDone": "Listo"
  },
  "ja": {
   "appTitle": "セルフチェックイン",
@@ -538,7 +568,12 @@ window.I18N={
   "thanksSub": "フロントでルームキー（カードキー）をお受け取りください。どうぞ快適なご滞在を！",
   "thanksReset": "この画面は自動的にリセットされます。",
   "inactivity": "操作が一定時間なかったため、最初に戻ります。",
-  "rulesTitle": "ハウスルール＆利用規約"
+  "rulesTitle": "ハウスルール＆利用規約",
+  "connectTitle": "SNSでつながろう",
+  "connectSub": "スマホでQRコードを読み取り、InstagramのフォローやWhatsAppグループへの参加でイベント情報や質問をチェック！",
+  "connectInstagram": "最新情報やイベントをチェック",
+  "connectWhatsapp": "イベントや交流会、質問ができるグループに参加",
+  "connectDone": "完了"
  },
  "hi": {
   "appTitle": "सेल्फ़ चेक-इन",
@@ -615,7 +650,12 @@ window.I18N={
   "thanksSub": "कृपया अपना की-कार्ड लेने के लिए रिसेप्शन पर जाएं। अपने प्रवास का आनंद लें!",
   "thanksReset": "यह स्क्रीन अपने आप रीसेट हो जाएगी।",
   "inactivity": "सत्र समाप्त हो गया। फिर से शुरू हो रहा है।",
-  "rulesTitle": "हॉस्टल के नियम और अतिथि समझौता"
+  "rulesTitle": "हॉस्टल के नियम और अतिथि समझौता",
+  "connectTitle": "जुड़े रहें",
+  "connectSub": "Instagram पर हमें फॉलो करने और गतिविधियों के अपडेट व सवालों के लिए WhatsApp ग्रुप से जुड़ने हेतु QR code स्कैन करें।",
+  "connectInstagram": "अपडेट और गतिविधियों के लिए फॉलो करें",
+  "connectWhatsapp": "गतिविधियों, मेल-मिलाप और सवालों के लिए ग्रुप से जुड़ें",
+  "connectDone": "हो गया"
  }
 };
 window.RULES={
