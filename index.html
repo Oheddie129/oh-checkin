@@ -1578,6 +1578,15 @@ function createCameraModule(opts) {
   var videoEl = opts.videoEl;
   var msgEl = opts.msgEl;
   var fallbackBtn = opts.fallbackBtn;
+  var snapBtn = fallbackBtn ? fallbackBtn.parentNode.querySelector('.btn-primary') : null;
+  function showFallback() {
+    if (snapBtn) snapBtn.style.display = 'none';
+    if (fallbackBtn) {
+      fallbackBtn.style.display = 'block';
+      fallbackBtn.style.marginTop = '0';
+      fallbackBtn.className = fallbackBtn.className.replace('btn-secondary', 'btn-primary');
+    }
+  }
   var stream = null;
   var active = false;
 
@@ -1588,12 +1597,13 @@ function createCameraModule(opts) {
       msgEl.textContent = t('cameraStarting');
     }
     if (fallbackBtn) fallbackBtn.style.display = 'none';
+    if (snapBtn) snapBtn.style.display = 'block';
 
     // iOS home-screen (standalone) mode before iOS 13.4 has no live camera: go straight to native camera button
     if (window.navigator.standalone === true) {
       if (msgEl) msgEl.style.display = 'none';
       videoEl.style.display = 'none';
-      if (fallbackBtn) fallbackBtn.style.display = 'block';
+      showFallback();
       return;
     }
 
@@ -1628,7 +1638,7 @@ function createCameraModule(opts) {
       msgEl.textContent = t('cameraFailed');
     }
     videoEl.style.display = 'none';
-    if (fallbackBtn) fallbackBtn.style.display = 'block';
+    showFallback();
   }
 
   function stop() {
