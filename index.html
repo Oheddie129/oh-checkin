@@ -809,6 +809,28 @@ h1, h2, h3, h4, .brand-font {
   }
 }
 
+/* Arabic (RTL): text reads right-to-left while the layout stays as designed */
+html[dir="rtl"] #app-root,
+html[dir="rtl"] #inactivity-toast {
+  direction: ltr;
+}
+html[dir="rtl"] [data-i18n],
+html[dir="rtl"] label,
+html[dir="rtl"] .rule-item,
+html[dir="rtl"] .lang-btn[data-lang="ar"] {
+  direction: rtl;
+}
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] .rule-num {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
 /* Screen 9: Stay Connected Final Screen */
 #screen-9 .status-card.connect-card {
   max-width: 680px;
@@ -994,6 +1016,8 @@ h1, h2, h3, h4, .brand-font {
           <button class="lang-btn" data-lang="es">Español</button>
           <button class="lang-btn" data-lang="ja">日本語</button>
           <button class="lang-btn" data-lang="hi">हिन्दी</button>
+          <button class="lang-btn" data-lang="ar">العربية</button>
+          <button class="lang-btn" data-lang="ko">한국어</button>
         </div>
 
         <button class="btn btn-primary btn-block" id="btn-start-checkin" style="height: 68px; font-size: 22px;" data-i18n="start">Start Check-in</button>
@@ -1443,6 +1467,15 @@ function setLanguage(lang) {
 
   translateUI();
   renderRulesContent();
+
+  // Arabic is right-to-left; every other language stays left-to-right
+  if (lang === 'ar') {
+    document.documentElement.setAttribute('lang', 'ar');
+    document.documentElement.setAttribute('dir', 'rtl');
+  } else {
+    document.documentElement.setAttribute('lang', 'en');
+    document.documentElement.setAttribute('dir', 'ltr');
+  }
 }
 
 // Render dynamic rules content
