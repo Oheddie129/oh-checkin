@@ -1053,6 +1053,15 @@ html[dir="rtl"] .rule-num {
           </div>
         </div>
 
+        <div class="form-group" id="group-gender">
+          <label data-i18n="gender">Gender</label>
+          <div class="seg-group">
+            <div class="seg-btn" id="gender-m" data-gender="M" data-i18n="genderMale">Male</div>
+            <div class="seg-btn" id="gender-f" data-gender="F" data-i18n="genderFemale">Female</div>
+          </div>
+          <div class="error-text" id="err-gender" data-i18n="errGender">Please select gender</div>
+        </div>
+
         <div class="form-grid-2col">
           <div class="form-group" id="group-nationality">
             <label data-i18n="nationality">Nationality</label>
@@ -1419,6 +1428,7 @@ var state = {
   nights: 1,
   bunkPreference: "Any",
   idType: "passport",
+  gender: "",
   passportBase64: "",
   stampBase64: "",
   selfieBase64: "",
@@ -1535,9 +1545,26 @@ function isValidThaiId(v) {
   return ((11 - (sum % 11)) % 10) === parseInt(s.charAt(12), 10);
 }
 
+function applyGender() {
+  var tiles = document.querySelectorAll('#group-gender .seg-btn');
+  for (var i = 0; i < tiles.length; i++) {
+    if (tiles[i].getAttribute('data-gender') === state.gender) tiles[i].classList.add('selected');
+    else tiles[i].classList.remove('selected');
+  }
+}
+
+function setGender(gender) {
+  if (gender !== 'M' && gender !== 'F') return;
+  state.gender = gender;
+  applyGender();
+  var err = document.getElementById('err-gender');
+  if (err) err.style.display = 'none';
+  if (typeof saveCheckinDraft === 'function') saveCheckinDraft();
+}
+
 function applyIdType() {
   var isThai = state.idType === 'thai_id';
-  var tiles = document.querySelectorAll('.seg-btn');
+  var tiles = document.querySelectorAll('#group-idType .seg-btn');
   for (var i = 0; i < tiles.length; i++) {
     if (tiles[i].getAttribute('data-idtype') === state.idType) tiles[i].classList.add('selected');
     else tiles[i].classList.remove('selected');
@@ -2367,6 +2394,9 @@ function validateStep1() {
   var dobVal = document.getElementById('inp-dob').value;
   markError('dob', !dobVal);
 
+  // Gender (required M/F for TM30)
+  markError('gender', state.gender !== 'M' && state.gender !== 'F');
+
   // Nationality
   var natVal = document.getElementById('inp-nationality').value;
   markError('nationality', !natVal);
@@ -2442,6 +2472,7 @@ function submitCheckinData() {
       dob: document.getElementById('inp-dob').value,
       nationality: document.getElementById('inp-nationality').value,
       idType: state.idType,
+      gender: state.gender,
       passportNumber: state.idType === 'thai_id' ? document.getElementById('inp-passportNo').value.replace(/[^0-9]/g, '') : document.getElementById('inp-passportNo').value.trim().toUpperCase(),
       phoneCountryCode: document.getElementById('inp-phoneCode').value,
       phone: document.getElementById('inp-phone').value.trim(),
@@ -2577,7 +2608,7 @@ function fullResetToWelcome() {
   stopPassportCamera();
   stopStampCamera();
   stopSelfieCamera();
-  var photoErrs = ['err-passportPhoto', 'err-stampPhoto', 'err-selfiePhoto'];
+  var photoErrs = ['err-passportPhoto', 'err-stampPhoto', 'err-selfiePhoto', 'err-gender'];
   for (var pe = 0; pe < photoErrs.length; pe++) {
     var peEl = document.getElementById(photoErrs[pe]);
     if (peEl) peEl.style.display = 'none';
@@ -2624,6 +2655,8 @@ function fullResetToWelcome() {
   state.nights = 1;
   state.idType = "passport";
   applyIdType();
+  state.gender = "";
+  applyGender();
   state.passportBase64 = "";
         saveCheckinDraft();
   state.stampBase64 = "";
@@ -2685,6 +2718,7 @@ function saveCheckinDraft() {
       nights: state.nights,
       bunkPreference: state.bunkPreference,
       idType: state.idType,
+      gender: state.gender,
       phoneCodeTouched: state.phoneCodeTouched,
       passportBase64: state.passportBase64 || '',
       stampBase64: state.stampBase64 || '',
@@ -2720,12 +2754,14 @@ function restoreCheckinDraft() {
   try {
     if (draft.lang) setLanguage(draft.lang);
     state.idType = draft.idType === 'thai_id' ? 'thai_id' : 'passport';
+    state.gender = (draft.gender === 'M' || draft.gender === 'F') ? draft.gender : '';
     var f = draft.fields || {};
     for (var i = 0; i < DRAFT_FIELDS.length; i++) {
       var el = document.getElementById(DRAFT_FIELDS[i]);
       if (el && typeof f[DRAFT_FIELDS[i]] === 'string') el.value = f[DRAFT_FIELDS[i]];
     }
     applyIdType();
+    applyGender();
     state.phoneCodeTouched = !!draft.phoneCodeTouched;
     if (draft.nights >= 1) { state.nights = draft.nights; updateNightsDisplay(); }
     if (draft.bunkPreference) {
@@ -2928,10 +2964,18 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   // ID type segmented buttons
-  var idTypeBtns = document.querySelectorAll('.seg-btn');
+  var idTypeBtns = document.querySelectorAll('#group-idType .seg-btn');
   for (var ib = 0; ib < idTypeBtns.length; ib++) {
     idTypeBtns[ib].addEventListener('click', function(e) {
       setIdType(e.currentTarget.getAttribute('data-idtype'));
+    });
+  }
+
+  // Gender segmented buttons (M/F)
+  var genderBtns = document.querySelectorAll('#group-gender .seg-btn');
+  for (var gb = 0; gb < genderBtns.length; gb++) {
+    genderBtns[gb].addEventListener('click', function(e) {
+      setGender(e.currentTarget.getAttribute('data-gender'));
     });
   }
 
